@@ -1,0 +1,49 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--bg-subtle);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.form-header { margin-bottom: 1.5rem; }
+.form-header .page-title { margin-bottom: 0.25rem; }
+.form-header .page-sub { margin: 0.5rem 0 0; }
+
+.auth-form { display: flex; flex-direction: column; }
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.375rem;
+}
+.label-row label { margin-bottom: 0; }
+.forgot-link { font-size: 0.8rem; color: var(--primary); }
+.forgot-link:hover { text-decoration: underline; }
+
+.password-row { display: flex; gap: 0.5rem; align-items: stretch; }
+.password-row .form-input { flex: 1 1 auto; min-width: 0; }
+/* Keep the Show/Hide button compact so the input always stays the larger field.
+   Overrides the global mobile rule `.btn { width: 100% }`. */
+.password-row .btn { width: auto; flex: 0 0 auto; white-space: nowrap; }
+
+.switch-link {
+  text-align: center;
+  margin: 1.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.switch-link a { color: var(--primary); font-weight: 600; }
+.switch-link a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .auth-page { padding: 1rem; }
+  .auth-card { max-width: 100%; }
+}

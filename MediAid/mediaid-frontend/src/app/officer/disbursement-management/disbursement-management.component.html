@@ -1,0 +1,172 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Disbursement &amp; Payment Management</h2>
+    <p class="page-sub">
+      Disbursements are created automatically when claims are approved. Process pending ones here
+      and record payments against them.
+    </p>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button
+    type="button"
+    class="tab-btn"
+    [class.active]="activeTab === 'disbursements'"
+    (click)="activeTab = 'disbursements'"
+  >
+    Disbursements
+  </button>
+  <button
+    type="button"
+    class="tab-btn"
+    [class.active]="activeTab === 'payments'"
+    (click)="activeTab = 'payments'"
+  >
+    Payments
+  </button>
+</div>
+
+@if (activeTab === 'disbursements') {
+  <div class="tab-content">
+    <div class="card section-card">
+      <div class="toolbar">
+        <h3 class="section-title">Active Disbursements</h3>
+        @if (!disbLoading) {
+          <span>{{ disbursements.length }} active</span>
+        }
+      </div>
+      @if (!disbLoading) {
+        <p class="hint">
+          Only <strong>PENDING</strong> and <strong>PROCESSING</strong> disbursements are listed.
+          Completed ones drop out once total payments reach the disbursement amount.
+        </p>
+      }
+      @if (disbLoading) {
+        <div class="center"><div class="spinner"></div></div>
+      }
+      @if (!disbLoading && disbursements.length) {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Details</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (d of disbursements; track d) {
+                <tr>
+                  <td>
+                    <div class="disb-sentence">{{ describe(d) }}</div>
+                    <div class="disb-meta">
+                      Disbursement #{{ d.disbursementId }} &middot; Claim #{{ d.claimId }}
+                    </div>
+                  </td>
+                  <td class="amount-cell">₹{{ d.amount | number: '1.0-2' }}</td>
+                  <td><app-status-badge [status]="d.status"></app-status-badge></td>
+                  <td>
+                    @if ((d.status || '').toUpperCase() === 'PENDING') {
+                      <button class="btn btn-success btn-sm" (click)="processDisbursement(d)">
+                        ▶ Process
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (!disbLoading && !disbursements.length) {
+        <div class="empty-state">
+          <p>
+            No active disbursements. New ones will appear here automatically when an officer
+            approves a claim.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (activeTab === 'payments') {
+  <div class="tab-content">
+    <div class="card section-card">
+      <div class="toolbar">
+        <h3 class="section-title">All Payments</h3>
+        <button class="btn btn-primary btn-sm" (click)="showPayForm = !showPayForm">
+          + Record Payment
+        </button>
+      </div>
+      @if (showPayForm) {
+        <form [formGroup]="payForm" (ngSubmit)="createPayment()" class="inline-form">
+          <div class="form-group">
+            <label>Disbursement ID</label>
+            <input class="form-input" formControlName="disbursementId" type="number" />
+            @if (payForm.get('disbursementId')?.touched && payForm.get('disbursementId')?.invalid) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input class="form-input" formControlName="amount" type="number" />
+            @if (payForm.get('amount')?.touched && payForm.get('amount')?.invalid) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+          <div class="form-group">
+            <label>Method</label>
+            <select class="form-input" formControlName="method">
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="PayPal">PayPal</option>
+            </select>
+          </div>
+          <div class="form-btns">
+            <button class="btn btn-primary" type="submit">Record</button>
+            <button class="btn btn-secondary" type="button" (click)="showPayForm = false">
+              Cancel
+            </button>
+          </div>
+        </form>
+      }
+      @if (payLoading) {
+        <div class="center"><div class="spinner"></div></div>
+      }
+      @if (!payLoading && payments.length) {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Disbursement</th>
+                <th>Method</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of payments; track p) {
+                <tr>
+                  <td class="id-cell">#{{ p.paymentId }}</td>
+                  <td>#{{ p.disbursementId }}</td>
+                  <td>{{ p.method }}</td>
+                  <td class="amount-cell">₹{{ p.amount | number: '1.0-2' }}</td>
+                  <td><app-status-badge [status]="p.status"></app-status-badge></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (!payLoading && !payments.length) {
+        <div class="empty-state">
+          <p>No payments found</p>
+        </div>
+      }
+    </div>
+  </div>
+}

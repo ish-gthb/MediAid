@@ -1,0 +1,19 @@
+.search-field { width: 20rem; max-width: 100%; margin-bottom: 0; }
+
+.inline-input {
+  max-width: 9rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.editing-row td { background: #e3edfb !important; }
+
+.actions-cell { white-space: nowrap; }
+.actions-cell .btn { margin-right: 0.25rem; }
+
+.role-chip.compliance { background: #fbe9f3; color: #9b1c63; border: 1px solid #f0c4dc; }
+.role-chip.auditor    { background: #e6f4fa; color: #0b5d80; border: 1px solid #c2e3f0; }
+
+@media (max-width: 768px) {
+  .actions-cell .btn { margin-right: 0; margin-bottom: 0.25rem; }
+}

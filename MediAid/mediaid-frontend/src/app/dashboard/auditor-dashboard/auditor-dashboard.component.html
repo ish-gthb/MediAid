@@ -1,0 +1,29 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Auditor Dashboard</h1>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    @for (card of summaryCards; track card) {
+      <div class="summary-card">
+        <div class="card-icon-wrap">{{ card.icon }}</div>
+        <div class="card-content">
+          <div class="card-value">{{ card.value }}</div>
+          <div class="card-label">{{ card.label }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="quick-actions-card">
+    <h3 class="qa-title">Quick Actions</h3>
+    <div class="qa-grid">
+      <a routerLink="/auditor/audit-logs" class="qa-item">
+        <div class="qa-icon">&#9906;</div>
+        <span>View Audit Logs</span>
+      </a>
+    </div>
+  </div>
+</div>

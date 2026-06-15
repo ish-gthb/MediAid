@@ -1,0 +1,87 @@
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { Subject, forkJoin, interval, of } from 'rxjs';
+import { catchError, takeUntil } from 'rxjs/operators';
+import { EnrollmentService } from '../../core/services/enrollment.service';
+import { ClaimService } from '../../core/services/claim.service';
+import { DisbursementService } from '../../core/services/disbursement.service';
+import { RefreshService } from '../../core/services/refresh.service';
+
+const POLL_MS = 30_000;
+
+@Component({
+  selector: 'app-officer-dashboard',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './officer-dashboard.component.html',
+  styleUrl: './officer-dashboard.component.css'
+})
+export class OfficerDashboardComponent implements OnInit, OnDestroy {
+  pendingEnrollments = 0;
+  pendingClaims = 0;
+  totalEnrollments = 0;
+  activeDisbursements = 0;
+  summaryCards: any[] = [];
+  loading = true;
+  lastUpdated: Date | null = null;
+
+  private destroy$ = new Subject<void>();
+
+  constructor(
+    private enrollmentSvc: EnrollmentService,
+    private claimSvc: ClaimService,
+    private disbursementSvc: DisbursementService,
+    private refresh: RefreshService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit() {
+    this.refreshCards();
+    this.loadAll();
+
+    interval(POLL_MS).pipe(takeUntil(this.destroy$)).subscribe(() => this.loadAll(true));
+
+    this.refresh.events$.pipe(takeUntil(this.destroy$)).subscribe(topic => {
+      if (topic === 'claims' || topic === 'enrollments' || topic === 'disbursements') {
+        this.loadAll(true);
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  loadAll(silent = false) {
+    if (!silent) this.loading = true;
+    const empty = { data: [] as any[] };
+    forkJoin({
+      enrollments: this.enrollmentSvc.getAll().pipe(catchError(() => of(empty))),
+      claims: this.claimSvc.getAll().pipe(catchError(() => of(empty))),
+      disbursements: this.disbursementSvc.getAll().pipe(catchError(() => of(empty)))
+    }).subscribe(({ enrollments, claims, disbursements }) => {
+      const eData = enrollments.data ?? [];
+      const cData = claims.data ?? [];
+      const dData = disbursements.data ?? [];
+      this.totalEnrollments = eData.length;
+      this.pendingEnrollments = eData.filter((e: any) => e.status === 'PENDING').length;
+      this.pendingClaims = cData.filter((c: any) => c.status === 'PENDING').length;
+      this.activeDisbursements = dData.filter((d: any) => d.status !== 'COMPLETED' && d.status !== 'FAILED').length;
+      this.loading = false;
+      this.lastUpdated = new Date();
+      this.refreshCards();
+      this.cdr.markForCheck();
+    });
+  }
+
+  refreshCards() {
+    this.summaryCards = [
+      { label: 'Pending Enrollments', value: this.pendingEnrollments, icon: '⏳' },
+      { label: 'Pending Claims', value: this.pendingClaims, icon: '⧗' },
+      { label: 'Total Enrollments', value: this.totalEnrollments, icon: '☰' },
+      { label: 'Active Disbursements', value: this.activeDisbursements, icon: '₹' },
+    ];
+  }
+}

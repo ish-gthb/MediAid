@@ -1,0 +1,21 @@
+
+    <nav class="navbar">
+      <div class="nav-left">
+        <button type="button" class="hamburger-btn" (click)="toggleSidebar.emit()" aria-label="Open navigation menu">&#9776;</button>
+        <div class="brand">
+          <span class="brand-name">MediAid</span>
+        </div>
+      </div>
+
+      <span class="spacer"></span>
+
+      <div class="nav-right">
+        <div class="user-chip">
+          <div class="user-details">
+            <span class="user-name">{{ auth.getUserName() }}</span>
+            <span class="role-chip" [ngClass]="(auth.getRole() || '') | lowercase">{{ auth.getRole() }}</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" (click)="auth.logout()">Sign Out</button>
+        </div>
+      </div>
+    </nav>

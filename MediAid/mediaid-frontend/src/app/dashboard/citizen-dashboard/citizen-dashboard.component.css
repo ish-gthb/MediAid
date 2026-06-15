@@ -1,0 +1,7 @@
+.dashboard { width: 100%; }
+
+.tables-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+@media (max-width: 768px) {
+  .tables-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,61 @@
+<h2 class="page-title">Audit Logs</h2>
+<p class="page-sub">Identity and access logs — login, register, password events</p>
+
+<div class="card">
+  <div class="toolbar">
+    <div class="form-group">
+      <label>Filter by User ID</label>
+      <input class="form-input" [(ngModel)]="userIdFilter" placeholder="Enter user ID" />
+    </div>
+    <div class="form-group">
+      <label>Filter by Action</label>
+      <input class="form-input" [(ngModel)]="actionFilter" placeholder="e.g. LOGIN, REGISTER" />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="applyFilter()">Filter</button>
+    <button type="button" class="btn btn-secondary" (click)="clear()">Clear</button>
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="exportCSV(basicLogs, 'identity-audit-logs.csv')"
+    >
+      &#8595; Export CSV
+    </button>
+  </div>
+
+  @if (basicLoading) {
+    <div class="center"><div class="spinner"></div></div>
+  }
+
+  @if (!basicLoading && basicLogs.length) {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Action</th>
+            <th>Resource</th>
+            <th>Details</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of basicLogs; track l) {
+            <tr>
+              <td>{{ l.auditId }}</td>
+              <td>{{ l.userId }}</td>
+              <td>{{ l.action }}</td>
+              <td>{{ l.resource }}</td>
+              <td>{{ l.details }}</td>
+              <td>{{ l.timestamp | date: 'medium' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (!basicLoading && !basicLogs.length) {
+    <p class="empty">No audit logs found.</p>
+  }
+</div>

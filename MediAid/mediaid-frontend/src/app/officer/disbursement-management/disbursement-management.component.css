@@ -1,0 +1,30 @@
+
+    .tab-bar {
+      display: flex; gap: 0.25rem; border-bottom: 2px solid #e0e0e0; margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      padding: 0.625rem 1.25rem; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      color: #555555; background: none; border: none; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: #2f62e8; }
+    .tab-btn.active { color: #2f62e8; border-bottom-color: #2f62e8; }
+
+    .section-card { padding: 1.5rem; }
+    .section-title { margin: 0; font-size: 1rem; font-weight: 600; color: #2f62e8; }
+
+    .form-btns { display: flex; gap: 0.5rem; align-items: flex-end; }
+
+    .hint {
+      margin: -0.5rem 0 1rem; font-size: 0.8rem;
+      color: #555555; line-height: 1.5;
+    }
+    .hint strong { color: #2f62e8; font-weight: 700; }
+
+    .disb-sentence {
+      color: #212121; font-size: 0.85rem; line-height: 1.5;
+      max-width: 40rem;
+    }
+    .disb-meta {
+      color: #555555; font-size: 0.75rem; margin-top: 0.25rem;
+    }

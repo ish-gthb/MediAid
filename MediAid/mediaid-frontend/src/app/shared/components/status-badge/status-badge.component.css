@@ -1,0 +1,22 @@
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3125rem;
+      padding: 0.1875rem 0.625rem 0.1875rem 0.4375rem;
+      border-radius: 1.25rem;
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; flex-shrink: 0; }
+
+    .green  { background: #ddf3e5; color: #178045; border: 1px solid #178045; }
+    .green  .dot { background: #178045; }
+
+    .red    { background: #fbe7e7; color: #c62828; border: 1px solid #c62828; }
+    .red    .dot { background: #c62828; }
+
+    .amber, .yellow, .blue { background: #e3edfb; color: #2f62e8; border: 1px solid #2f62e8; }
+    .amber .dot, .yellow .dot, .blue .dot { background: #2f62e8; }
+
+    .purple { background: #eef3fc; color: #555555; border: 1px solid #bdbdbd; }
+    .purple .dot { background: #555555; }

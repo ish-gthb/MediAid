@@ -1,0 +1,29 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Manager Dashboard</h1>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    @for (card of summaryCards; track card) {
+      <div class="summary-card">
+        <div class="card-icon-wrap">{{ card.icon }}</div>
+        <div class="card-content">
+          <div class="card-value">{{ card.value }}</div>
+          <div class="card-label">{{ card.label }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="quick-actions-card">
+    <h3 class="qa-title">Quick Actions</h3>
+    <div class="qa-grid">
+      <a routerLink="/manager/schemes" class="qa-item">
+        <div class="qa-icon">&#9873;</div>
+        <span>Manage Schemes</span>
+      </a>
+    </div>
+  </div>
+</div>

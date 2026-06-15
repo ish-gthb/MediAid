@@ -1,0 +1,16 @@
+.count-badge {
+  background: #eef3fc; color: #2f62e8; border: 1px solid #e0e0e0;
+  padding: 0.25rem 0.875rem; border-radius: 1rem; font-size: 0.8rem;
+  font-weight: 600; white-space: nowrap; margin-left: auto;
+}
+
+.id-cell { color: #2f62e8; font-family: monospace; font-weight: 600; }
+
+.audit-detail { padding: 0.5rem 0; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.info-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.info-item.full { grid-column: span 2; }
+.label { font-size: 0.7rem; color: #555555; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.value { font-size: 0.875rem; color: #212121; }
+.value.date { color: #555555; font-size: 0.8rem; }
+.findings-text { font-style: italic; color: #555555; }

@@ -1,0 +1,155 @@
+<div class="page-header">
+  <h2 class="page-title">Compliance Records</h2>
+  <p class="page-sub">View compliance evaluations, violations and flagged items</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn" [class.active]="activeTab === 'all'" (click)="activeTab = 'all'">
+    All Records
+  </button>
+  <button
+    class="tab-btn"
+    [class.active]="activeTab === 'violations'"
+    (click)="activeTab = 'violations'"
+  >
+    Violations
+  </button>
+  <button class="tab-btn" [class.active]="activeTab === 'flagged'" (click)="activeTab = 'flagged'">
+    Flagged
+  </button>
+</div>
+
+@if (activeTab === 'all') {
+  <div class="tab-content">
+    <div class="card">
+      <div class="toolbar">
+        <h3 class="section-title">All Compliance Records</h3>
+        <span class="count-badge">{{ all.length }} record(s)</span>
+      </div>
+      @if (loading) {
+        <div class="center"><div class="spinner"></div></div>
+      }
+      @if (!loading && all.length) {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Entity</th>
+                <th>Type</th>
+                <th>Result</th>
+                <th>Notes</th>
+                <th>Evaluated</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of all; track r) {
+                <tr>
+                  <td class="id-cell">#{{ r.complianceId }}</td>
+                  <td>{{ r.entityType }} #{{ r.entityId }}</td>
+                  <td>{{ r.entityType }}</td>
+                  <td><app-status-badge [status]="r.result"></app-status-badge></td>
+                  <td>{{ r.notes || '—' }}</td>
+                  <td class="date-cell">{{ r.evaluatedAt | date: 'dd MMM y, h:mm a' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (!loading && !all.length) {
+        <div class="empty-state">
+          <p>No compliance records found</p>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (activeTab === 'violations') {
+  <div class="tab-content">
+    <div class="card">
+      <div class="toolbar">
+        <h3 class="section-title">Compliance Violations</h3>
+        <span class="count-badge violations">{{ violations.length }} violation(s)</span>
+      </div>
+      @if (violations.length) {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Entity</th>
+                <th>Type</th>
+                <th>Result</th>
+                <th>Notes</th>
+                <th>Evaluated</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of violations; track r) {
+                <tr>
+                  <td class="id-cell">#{{ r.complianceId }}</td>
+                  <td>{{ r.entityType }} #{{ r.entityId }}</td>
+                  <td>{{ r.entityType }}</td>
+                  <td><app-status-badge [status]="r.result"></app-status-badge></td>
+                  <td>{{ r.notes || '—' }}</td>
+                  <td class="date-cell">{{ r.evaluatedAt | date: 'dd MMM y, h:mm a' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (!violations.length) {
+        <div class="empty-state">
+          <p>No violations found</p>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (activeTab === 'flagged') {
+  <div class="tab-content">
+    <div class="card">
+      <div class="toolbar">
+        <h3 class="section-title">Flagged Items</h3>
+        <span class="count-badge flagged">{{ flagged.length }} flagged</span>
+      </div>
+      @if (flagged.length) {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Entity</th>
+                <th>Type</th>
+                <th>Result</th>
+                <th>Notes</th>
+                <th>Evaluated</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of flagged; track r) {
+                <tr>
+                  <td class="id-cell">#{{ r.complianceId }}</td>
+                  <td>{{ r.entityType }} #{{ r.entityId }}</td>
+                  <td>{{ r.entityType }}</td>
+                  <td><app-status-badge [status]="r.result"></app-status-badge></td>
+                  <td>{{ r.notes || '—' }}</td>
+                  <td class="date-cell">{{ r.evaluatedAt | date: 'dd MMM y, h:mm a' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (!flagged.length) {
+        <div class="empty-state">
+          <p>No flagged items found</p>
+        </div>
+      }
+    </div>
+  </div>
+}
